@@ -5,6 +5,7 @@
 #
 #   include:
 #     - path: cloudflared-tunnel/tunnel.compose.yml
+#       project_directory: .   # required — see README
 #
 # Required env vars (set in project .env):
 #   TUNNEL_UUID              UUID of the Cloudflare tunnel

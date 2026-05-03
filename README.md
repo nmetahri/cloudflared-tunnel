@@ -50,6 +50,10 @@ config.example.yaml     # Template for the per-project config.yaml
    ```yaml
    include:
      - path: cloudflared-tunnel/tunnel.compose.yml
+       # Required: resolve the fragment's relative paths against the project,
+       # not the submodule dir. Otherwise ${CLOUDFLARED_CONFIG_PATH:-./cloudflared}
+       # resolves to <project>/cloudflared-tunnel/cloudflared and the bind mount breaks.
+       project_directory: .
 
    services:
      cloudflared-tunnel:
