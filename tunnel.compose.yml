@@ -34,7 +34,5 @@ services:
       --config /etc/cloudflared/config.yaml
       --cred-file /etc/cloudflared/${TUNNEL_UUID}.json
       tunnel run
-    env_file:
-      - .env
     volumes:
       - ${CLOUDFLARED_CONFIG_PATH:-./cloudflared}:/etc/cloudflared:ro
