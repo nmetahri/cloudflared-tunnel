@@ -1,0 +1,5 @@
+# Project-specific tunnel artifacts must never live in this shared repo.
+# Each consumer keeps its own cloudflared/ dir with config.yaml + UUID JSON.
+*.json
+config.yaml
+.env

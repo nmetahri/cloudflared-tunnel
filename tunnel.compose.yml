@@ -1,0 +1,40 @@
+# ============================================================
+# Cloudflared Tunnel — Reusable Compose Fragment
+# ============================================================
+# Include from a project compose file:
+#
+#   include:
+#     - path: cloudflared-tunnel/tunnel.compose.yml
+#
+# Required env vars (set in project .env):
+#   TUNNEL_UUID              UUID of the Cloudflare tunnel
+#   CLOUDFLARED_CONFIG_PATH  Host path to project's cloudflared/ dir
+#                            (must contain config.yaml + ${TUNNEL_UUID}.json)
+#
+# Optional env vars:
+#   TUNNEL_CONTAINER_NAME    Container name (default: cloudflared-tunnel)
+#   TUNNEL_IMAGE             Image (default: cloudflare/cloudflared:latest)
+#
+# Project compose extends this service to attach networks / depends_on:
+#
+#   services:
+#     cloudflared-tunnel:
+#       networks:
+#         - my-project-network
+#       depends_on:
+#         - my-app
+# ============================================================
+
+services:
+  cloudflared-tunnel:
+    container_name: ${TUNNEL_CONTAINER_NAME:-cloudflared-tunnel}
+    image: ${TUNNEL_IMAGE:-cloudflare/cloudflared:latest}
+    restart: unless-stopped
+    command: >-
+      --config /etc/cloudflared/config.yaml
+      --cred-file /etc/cloudflared/${TUNNEL_UUID}.json
+      tunnel run
+    env_file:
+      - .env
+    volumes:
+      - ${CLOUDFLARED_CONFIG_PATH:-./cloudflared}:/etc/cloudflared:ro

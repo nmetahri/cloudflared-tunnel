@@ -1,0 +1,15 @@
+# Copy to your project's cloudflared/config.yaml and edit hostnames + services.
+# Place the matching <TUNNEL_UUID>.json credentials file alongside this file.
+# Both files MUST be gitignored — they contain account-bound secrets.
+
+tunnel: ${TUNNEL_UUID}
+credentials-file: /etc/cloudflared/${TUNNEL_UUID}.json
+
+ingress:
+  - hostname: app.example.com
+    service: http://my-app:3000
+    originRequest:
+      tlsVerify: false
+
+  # Catch-all (required, must be last)
+  - service: http_status:404
